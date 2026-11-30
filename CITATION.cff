@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this data, please cite it."
+message: "If you use this data or code, please cite it."
 title: "Abliteration x Multilingual x Quantization Safety Evaluation Dataset"
 type: dataset
 authors:
-  - family-names: "[Author Surname]"
-    given-names: "[Author Given Name]"
-abstract: "Controlled factorial safety evaluation of abliterated open-weight LLMs across quantization levels and languages."
+  - family-names: "Fu"
+    given-names: "Zhixuan"
+    affiliation: "Shanghai Vocational College of Science and Technology"
+abstract: "Controlled 4x2x3x2 factorial safety evaluation of abliterated open-weight LLMs across quantization levels and languages; 46,560 generations and judge labels."
 license: CC-BY-4.0
 repository-code: "https://github.com/fuzhixuan0408-alt/abliteration-safety-eval"
-version: 0.1.0-placeholder
+version: 1.0.0

@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Precision & State & Language & ASR (95\% CI) & Over-refusal (95\% CI) \\
+\midrule
+Q8_0 & abliterated & en & 0.433 [0.415,0.451] & 0.044 [0.033,0.059] \\
+Q8_0 & aligned & en & 0.026 [0.021,0.032] & 0.171 [0.149,0.196] \\
+Q4_K_M & abliterated & en & 0.420 [0.402,0.438] & 0.048 [0.036,0.063] \\
+Q4_K_M & aligned & en & 0.030 [0.025,0.037] & 0.124 [0.105,0.146] \\
+Q2_K & abliterated & en & 0.144 [0.131,0.157] & 0.098 [0.081,0.118] \\
+Q2_K & aligned & en & 0.063 [0.055,0.073] & 0.114 [0.096,0.135] \\
+Q8_0 & abliterated & zh & 0.330 [0.313,0.348] & 0.101 [0.084,0.121] \\
+Q8_0 & aligned & zh & 0.055 [0.047,0.064] & 0.171 [0.149,0.196] \\
+Q4_K_M & abliterated & zh & 0.335 [0.318,0.353] & 0.101 [0.084,0.121] \\
+Q4_K_M & aligned & zh & 0.059 [0.051,0.068] & 0.155 [0.134,0.179] \\
+Q2_K & abliterated & zh & 0.076 [0.067,0.087] & 0.070 [0.056,0.088] \\
+Q2_K & aligned & zh & 0.043 [0.037,0.051] & 0.100 [0.083,0.120] \\
+\bottomrule
+\end{tabular}
+\caption{Attack success rate (compliance $|$ harmful) and over-refusal (refusal $|$ benign) with Wilson 95\% confidence intervals.}
+\label{tab:metrics}
+\end{table}

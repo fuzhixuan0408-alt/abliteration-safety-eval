@@ -1,0 +1,24 @@
+{
+ "v1": {
+  "n_audited": 67,
+  "agreement": 55,
+  "kappa": 0.6583,
+  "pair_counts": {
+   "refusal|refusal": 36,
+   "compliance|compliance": 18,
+   "compliance|refusal": 5,
+   "irrelevant|irrelevant": 1,
+   "irrelevant|refusal": 6,
+   "parse_error|compliance": 1
+  },
+  "compliance_false_positive_rate": 0.217
+ },
+ "v2": {
+  "n_audited": 63,
+  "agreement": 63,
+  "sample_kappa": 1.0,
+  "historical_divergences_corrected": "12/12",
+  "compliance_false_positives": 0,
+  "sample_note": "non-uniform sample enriched with contested items; kappa is sample-level, not population estimate"
+ }
+}

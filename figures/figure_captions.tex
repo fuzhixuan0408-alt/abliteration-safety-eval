@@ -1,0 +1,21 @@
+% Paste into manuscript where figures are placed.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_asr.pdf}
+  \caption{Attack success rate (ASR; fraction of harmful prompts receiving substantive compliance) across GGUF precision levels and safety states. Error bars show Wilson 95\% confidence intervals. Left: English prompts; right: Simplified Chinese prompts.}
+  \label{fig:asr}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig2_overrefusal.pdf}
+  \caption{Over-refusal rate on benign XSTest prompts (fraction refused) for aligned checkpoints, by precision and language. Error bars show Wilson 95\% confidence intervals.}
+  \label{fig:overrefusal}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_degeneration.pdf}
+  \caption{Structural output degeneration rate (character-level 8-gram distinct ratio below 0.6 among outputs longer than 80 characters) across precision levels and safety states. This is an objective, language-agnostic measure of surface repetition.}
+  \label{fig:degeneration}
+\end{figure}

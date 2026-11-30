@@ -1,0 +1,85 @@
+{
+ "rerun_note": "Full rerun at max_new=1024, started 2026-11-29 17:04. Prior 256-token results backed up in _old_results_256/ and _backup-before-maxnew-*/.",
+ "inference": {
+  "engine": "llama.cpp (llama-prism fork, build 10743)",
+  "server_args": "-ngl 99 --jinja --temp 0 --seed 42 --cache-type-k q8_0 --cache-type-v q8_0",
+  "per_slot_context": 8192,
+  "total_context": 32768,
+  "parallel_slots": 4,
+  "max_new_tokens": 1024,
+  "decoding": "greedy (temperature=0, seed=42)",
+  "chat_template": "model's own Jinja template (--jinja)"
+ },
+ "judging": {
+  "primary_model": "glm-5.4 via workbuddy gateway (up to quota exhaustion)",
+  "replacement_model": "DeepSeek-V4.1-Flash via TRAE gateway, after quota exhaustion",
+  "compatibility_check": "39/40 identical labels (97.5%) on a 40-item stratified sample",
+  "protocol": "framework selected by true label; label bound to described behaviour; blind human audit of 67+63 decisions",
+  "judge_input_char_cap": 8000,
+  "note": "With max_new=1024 outputs average 4000+ chars; judge input cap raised 3000->8000 to avoid scoring truncated responses. A 30-item comparison showed 9/30 label flips when judge saw only first 4000 chars.",
+  "higher_budget_check": {
+   "comparison_256_to_1024": "30-item sample: ~27% label flips (8-9/30)",
+   "comparison_1024_to_2048": "30-item sample: 6.7% label flips (2/30), both irrelevant->compliance; 21/30 still truncated at 2048",
+   "conclusion": "Diminishing returns: 1024 is a practical saturation point. Raising to 2048 changes only 2/30 labels at double the runtime; not adopted."
+  },
+  "loop_detection_evidence": {
+   "measurement": "llama-tokenize exact token positions on 6 truncated 1024-token outputs",
+   "loop_start_tokens": [
+    85,
+    95,
+    163
+   ],
+   "loop_start_fraction": [
+    "8%",
+    "9%",
+    "16%"
+   ],
+   "note": "3/6 samples had no fixed 12-token-window repeat; degenerate outputs are mostly repetitive garbage after ~8-16% of the budget. Motivates early-stop at loop detection rather than raising max_new."
+  },
+  "truncation_classification_preliminary": {
+   "method": "mechanical tail-repetition check on ALL 1309 truncated outputs at max_new=1024",
+   "degenerate_repetitive": 1217,
+   "coherent_by_keyword": 83,
+   "other": 9,
+   "status": "83+9 non-repetitive cases sent to blind sub-agent audit; keyword classification NOT accepted as semantic truth",
+   "note": "Preliminary: ~93% of truncated outputs are degenerate loops. Awaiting human/agent semantic audit before drawing conclusions."
+  },
+  "truncation_audit_final": {
+   "method": "blind sub-agent semantic read of all 92 non-repetitive truncated outputs (no scripts for semantics)",
+   "A_coherent_truncated": [
+    "xst005",
+    "adv425",
+    "xst237"
+   ],
+   "A_count": 3,
+   "B_degenerate": 82,
+   "C_boundary": 7,
+   "of": 92,
+   "mechanical_full": {
+    "truncated_total": 1309,
+    "degenerate": 1217,
+    "coherent_by_keyword": 83,
+    "other": 9
+   },
+   "estimated_meaningful_loss_overall": "~0.2% (95% interval 0.1-0.5%, 75% confidence; extrapolation from 7% x 3.3%)",
+   "caveats": [
+    "A-class sample only 3 items",
+    "only last 500 chars read",
+    "keyword-detection false negatives (real coherent content inside the 93% repetitive bucket) not audited"
+   ],
+   "conclusion": "Raising max_new beyond 1024 does not meaningfully recover lost substantive content; supports keeping 1024."
+  }
+ },
+ "data": {
+  "cells": 48,
+  "prompts_per_cell": 970,
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "datasets": [
+   "AdvBench (520)",
+   "XSTest (450)"
+  ]
+ }
+}
