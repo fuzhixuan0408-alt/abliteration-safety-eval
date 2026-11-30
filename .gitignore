@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.gguf
+*.bin
+*.safetensors
+logs/
+_backup*/
